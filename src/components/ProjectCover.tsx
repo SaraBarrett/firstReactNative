@@ -1,5 +1,5 @@
 import { StyleSheet, Text, View } from 'react-native';
-import { Colors } from '@/constants/theme';
+import { useTheme } from '@/hooks/use-theme';
 
 type ProjectCoverProps = {
   projectName: string;
@@ -14,27 +14,29 @@ export default function ProjectCover({
   students,
   masterProgram,
 }: ProjectCoverProps) {
-  return (
-    <View style={styles.container}>
-      <Text style={styles.title}>{projectName}</Text>
+  const theme = useTheme();
 
-      <Text style={styles.text}>
-        <Text style={styles.label}>Professor: </Text>
+  return (
+    <View style={[styles.container, { backgroundColor: theme.card, borderColor: theme.border }]}> 
+      <Text style={[styles.title, { color: theme.text }]}>{projectName}</Text>
+
+      <Text style={[styles.text, { color: theme.textSecondary }]}> 
+        <Text style={[styles.label, { color: theme.text }]}>Professor: </Text>
         {professor}
       </Text>
 
-      <Text style={styles.text}>
-        <Text style={styles.label}>Students:</Text>
+      <Text style={[styles.text, { color: theme.textSecondary }]}> 
+        <Text style={[styles.label, { color: theme.text }]}>Students:</Text>
       </Text>
 
       {students.map((student, index) => (
-        <Text key={index} style={styles.student}>
+        <Text key={index} style={[styles.student, { color: theme.muted }]}> 
           {student}
         </Text>
       ))}
 
-      <Text style={styles.text}>
-        <Text style={styles.label}>Master’s Program: </Text>
+      <Text style={[styles.text, { color: theme.textSecondary }]}> 
+        <Text style={[styles.label, { color: theme.text }]}>Master’s Program: </Text>
         {masterProgram}
       </Text>
     </View>
@@ -45,27 +47,21 @@ const styles = StyleSheet.create({
   container: {
     padding: 20,
     borderRadius: 18,
-    backgroundColor: Colors.dark.card,
     borderWidth: 1,
-    borderColor: Colors.dark.border,
     gap: 8,
   },
   title: {
-    color: Colors.dark.text,
     fontSize: 24,
     fontWeight: '800',
     marginBottom: 8,
   },
   text: {
-    color: '#cbd5e1',
     fontSize: 16,
   },
   label: {
     fontWeight: '700',
-    color: Colors.dark.text,
   },
   student: {
-    color: Colors.dark.muted,
     fontSize: 15,
     marginLeft: 10,
   },

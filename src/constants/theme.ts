@@ -3,16 +3,14 @@ import { Platform } from 'react-native';
 
 export const Colors = {
   light: {
-    text: '#e5eefb',
-    background: '#0b1020',
-    surface: '#121a30',
-    backgroundElement: '#121a30',
-    backgroundSelected: '#22304d',
-    textSecondary: '#94a3b8',
-    accent: '#38bdf8',
-    border: '#22304d',
-    card: '#121a30',
-    muted: '#94a3b8',
+    text: '#0f172a',
+    background: '#f8fafc',
+    surface: '#ffffff',
+    card: '#ffffff',
+    textSecondary: '#475569',
+    accent: '#2563eb',
+    border: '#cbd5e1',
+    muted: '#64748b',
   },
   dark: {
     text: '#f8fafc',

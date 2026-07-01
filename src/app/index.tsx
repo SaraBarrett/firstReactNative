@@ -4,7 +4,7 @@ import ProjectCover from '@/components/ProjectCover';
 export default function HomeScreen() {
   return (
     <View style={styles.container}>
-      <Text style={styles.text}>Hello World 👩‍💻🧑‍💻</Text>
+     <Text style={styles.title}>React Native Framework Explorer</Text>
 
       <ProjectCover
         projectName="firstReactNative"

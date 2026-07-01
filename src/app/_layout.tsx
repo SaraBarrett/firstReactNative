@@ -1,21 +1,25 @@
 import { Tabs } from 'expo-router';
 import { Ionicons } from '@expo/vector-icons';
-import { Pressable, Appearance, useColorScheme } from 'react-native';
-import { useEffect, useState } from 'react';
-import { Colors } from '@/constants/theme';
-type ThemeMode = 'light' | 'dark';
+import { Pressable, Appearance } from 'react-native';
+import { useEffect } from 'react';
+import { ThemeProvider, useThemeMode } from '@/hooks/use-theme';
 
-export default function TabsLayout() {
-  const systemScheme = useColorScheme();
-  const [themeMode, setThemeMode] = useState<ThemeMode>(
-    systemScheme === 'dark' ? 'dark' : 'light'
+export default function RootLayout() {
+  return (
+    <ThemeProvider>
+      <TabsLayout />
+    </ThemeProvider>
   );
+}
 
-  const theme = Colors[themeMode];
+function TabsLayout() {
+  const { themeMode, setThemeMode, theme } = useThemeMode();
   const isDark = themeMode === 'dark';
 
   useEffect(() => {
-    Appearance.setColorScheme(themeMode);
+    if (typeof Appearance.setColorScheme === 'function') {
+      Appearance.setColorScheme(themeMode);
+    }
   }, [themeMode]);
 
   return (
@@ -30,6 +34,7 @@ export default function TabsLayout() {
           backgroundColor: theme.surface,
           borderTopColor: theme.border,
         },
+        sceneContainerStyle: { backgroundColor: theme.background },
         headerRight: () => (
           <Pressable
             onPress={() => setThemeMode(isDark ? 'light' : 'dark')}
@@ -72,6 +77,8 @@ export default function TabsLayout() {
           ),
         }}
       />
+      <Tabs.Screen name="framework/[id]" options={{ href: null }} />
+      <Tabs.Screen name="tabs/frameworks/[id]" options={{ href: null }} />
       <Tabs.Screen name="index" options={{ href: null }} />
     </Tabs>
   );
